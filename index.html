@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>متابع مذاكرة تالتة ثانوي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for crisp Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#0b0f17',
+              900: '#111827',
+              850: '#161f30',
+              800: '#1e293b',
+              700: '#2a3950',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea, select {
+      user-select: text;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a3950;
+      border-radius: 9999px;
+    }
+    /* Smooth range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #2a3950;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #38bdf8;
+      cursor: pointer;
+      border: 3px solid #0b0f17;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+    /* Circular timer ring transition */
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.35s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface-950 text-slate-100 antialiased">
+
+  <!-- Main Mobile-First Container -->
+  <div class="mx-auto min-h-screen w-full max-w-md flex flex-col pb-8">
+
+    <!-- Top Header with Auto-Save Status Indicator -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-surface-950/95 px-4 py-3 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="btn-header-back" class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-850 text-slate-200 transition hover:bg-surface-800 active:scale-95" aria-label="رجوع">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 id="header-title" class="truncate text-lg font-extrabold text-white leading-tight">متابع مذاكرتي</h1>
+            <p id="header-subtitle" class="truncate text-[11px] text-slate-400">تالتة ثانوي - لوحة التقدم</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Auto-Save Indicator -->
+          <div id="autosave-badge" class="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-400 transition-all">
+            <span id="autosave-dot" class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span id="autosave-text">تم الحفظ تلقائياً</span>
+          </div>
+
+          <button id="btn-open-settings" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-850 text-slate-300 transition hover:bg-surface-800 hover:text-white active:scale-95" title="النسخ الاحتياطي والإعدادات" aria-label="الإعدادات والنسخ الاحتياطي">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Storage Error Banner (shown only if localStorage is blocked) -->
+      <div id="storage-error-banner" class="hidden mt-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs font-bold text-rose-300">
+        تحذير: المتصفح يمنع الحفظ التلقائي هنا. افتح التطبيق في Chrome أو استخدم التصدير JSON لحفظ بياناتك.
+      </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <main class="flex-1 px-4 pt-4">
+
+      <!-- VIEW 1: HOME SCREEN -->
+      <section id="view-home" class="space-y-4">
+        <!-- Global Summary Card -->
+        <div class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-surface-850 via-surface-900 to-surface-950 p-5 shadow-lg">
+          <div class="pointer-events-none absolute -left-8 -top-8 h-32 w-32 rounded-full bg-sky-500/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rounded-full bg-emerald-500/10 blur-2xl"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium text-slate-400">إجمالي وقت المذاكرة</p>
+              <p id="global-total-time" class="mt-1 text-2xl font-extrabold text-white">0 دقيقة</p>
+            </div>
+            <div class="flex flex-col items-end">
+              <p class="text-xs font-medium text-slate-400">متوسط الإنجاز</p>
+              <p id="global-avg-progress" class="mt-1 text-2xl font-extrabold text-sky-400">0%</p>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-4">
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-800">
+              <div id="global-progress-bar" class="h-full rounded-full bg-gradient-to-l from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="mt-2 text-xs text-slate-400">
+              إجمالي الأبواب والوحدات: <span id="global-total-items" class="font-bold text-slate-200">0</span>
+              <span class="mx-1.5 text-slate-600">|</span>
+              مكتمل: <span id="global-completed-items" class="font-bold text-emerald-400">0</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Subjects List Heading -->
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold text-slate-300">المواد الدراسية (5)</h2>
+          <span class="text-xs text-slate-500">كل تعديل يُحفظ تلقائياً</span>
+        </div>
+
+        <!-- 5 Fixed Subject Cards -->
+        <div id="subjects-list" class="space-y-3"></div>
+      </section>
+
+      <!-- VIEW 2: SUBJECT CHAPTERS / UNITS SCREEN -->
+      <section id="view-subject" class="hidden space-y-4">
+        <div class="rounded-3xl border border-slate-800 bg-surface-900 p-5 shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-slate-400">تقدمك في المادة</p>
+              <p id="subject-avg-progress" class="mt-0.5 text-3xl font-extrabold text-white">0%</p>
+            </div>
+            <div class="rounded-2xl bg-surface-850 px-4 py-2.5 text-center border border-slate-800">
+              <p class="text-[11px] text-slate-400">إجمالي الساعات</p>
+              <p id="subject-total-time" class="mt-0.5 text-sm font-bold text-sky-400">0 د</p>
+            </div>
+          </div>
+
+          <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-surface-800">
+            <div id="subject-progress-bar" class="h-full rounded-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <button id="btn-add-chapter" class="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-4 py-3.5 text-sm font-bold text-slate-950 shadow-md shadow-sky-500/20 transition hover:bg-sky-400 active:scale-[0.98]">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>إضافة باب / وحدة جديدة</span>
+          </button>
+        </div>
+
+        <div id="chapters-list" class="space-y-3"></div>
+      </section>
+
+      <!-- VIEW 3: STUDY TIMER SCREEN -->
+      <section id="view-timer" class="hidden space-y-5">
+        <div class="rounded-2xl border border-slate-800 bg-surface-900 p-4 text-center">
+          <p id="timer-subject-badge" class="inline-flex items-center gap-1.5 rounded-full bg-surface-800 px-3 py-1 text-xs font-semibold text-sky-400">المادة</p>
+          <h2 id="timer-chapter-name" class="mt-2 text-lg font-extrabold text-white">اسم الباب</h2>
+          <p class="mt-1 text-xs text-slate-400">
+            الوقت المتراكم في هذه الخانة: <span id="timer-chapter-total" class="font-bold text-emerald-400">0 دقيقة</span>
+          </p>
+        </div>
+
+        <!-- Mode Toggle (Focus / Break) -->
+        <div class="grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-surface-900 p-1.5">
+          <button id="btn-mode-focus" class="rounded-xl py-2.5 text-sm font-bold transition bg-sky-500 text-slate-950">
+            وقت مذاكرة
+          </button>
+          <button id="btn-mode-break" class="rounded-xl py-2.5 text-sm font-bold transition text-slate-400 hover:text-white">
+            وقت راحة
+          </button>
+        </div>
+
+        <!-- Duration Presets & Custom -->
+        <div class="space-y-2">
+          <div id="timer-presets" class="flex flex-wrap items-center justify-center gap-2"></div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <label for="timer-custom-minutes" class="text-xs text-slate-400">مدة مخصصة (دقيقة):</label>
+            <input id="timer-custom-minutes" type="number" min="1" max="240" value="25" class="w-20 rounded-xl border border-slate-700 bg-surface-900 px-3 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-500" />
+            <button id="btn-apply-custom" class="rounded-xl bg-surface-800 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-surface-700 active:scale-95">تطبيق</button>
+          </div>
+        </div>
+
+        <!-- Circular Countdown Timer -->
+        <div class="relative mx-auto flex h-64 w-64 items-center justify-center">
+          <svg class="h-full w-full" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="#1e293b" stroke-width="12" />
+            <circle id="timer-ring-progress" class="timer-ring-circle" cx="110" cy="110" r="98" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span id="timer-mode-label" class="text-xs font-semibold text-sky-400">جلسة مذاكرة</span>
+            <span id="timer-display" class="mt-1 text-5xl font-extrabold tracking-wider text-white tabular-nums">25:00</span>
+            <span id="timer-elapsed-live" class="mt-2 rounded-full bg-surface-850 px-3 py-0.5 text-[11px] font-medium text-emerald-300">
+              المُضاف تلقائياً: 0:00
+            </span>
+          </div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btn-timer-start-pause" class="flex items-center justify-center gap-2 rounded-2xl bg-sky-500 py-4 text-base font-extrabold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 active:scale-95">
+            <span>ابدأ</span>
+          </button>
+          <button id="btn-timer-reset" class="flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-surface-850 py-4 text-base font-bold text-slate-200 transition hover:bg-surface-800 active:scale-95">
+            <span>إعادة الجلسة</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-center">
+          <p class="text-xs font-semibold text-emerald-300">
+            الحفظ التلقائي شغّال: كل 5 ثوانٍ وعند الإيقاف أو الخروج يُضاف وقت المذاكرة فوراً لرصيد الباب والمادة والإجمالي.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CHAPTER (Auto-Saves on Edit!) -->
+  <div id="modal-chapter" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-700/80 bg-surface-900 p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 id="modal-chapter-title" class="text-lg font-extrabold text-white">إضافة باب / وحدة</h3>
+          <p id="modal-autosave-hint" class="text-[11px] text-emerald-400 hidden">أي تعديل هنا يُحفظ تلقائياً فوراً</p>
+        </div>
+        <button id="btn-close-chapter-modal" class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-800 text-slate-300 hover:bg-surface-700">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-chapter" class="mt-4 space-y-4">
+        <input type="hidden" id="chapter-edit-id" />
+
+        <div>
+          <label for="chapter-name-input" class="mb-1.5 block text-xs font-bold text-slate-300">اسم الباب / الوحدة / الفرع</label>
+          <input id="chapter-name-input" type="text" required placeholder="مثال: الباب الثالث (الاتزان الكيميائي)" class="w-full rounded-2xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500" />
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="chapter-progress-range" class="text-xs font-bold text-slate-300">نسبة الإنجاز</label>
+            <div class="flex items-center gap-1">
+              <input id="chapter-progress-number" type="number" min="0" max="100" value="0" class="w-16 rounded-lg border border-slate-700 bg-surface-950 px-2 py-1 text-center text-sm font-bold text-sky-400 outline-none focus:border-sky-500" />
+              <span class="text-sm font-bold text-sky-400">%</span>
+            </div>
+          </div>
+          <input id="chapter-progress-range" type="range" min="0" max="100" value="0" class="w-full" />
+        </div>
+
+        <div>
+          <label for="chapter-status-select" class="mb-1.5 block text-xs font-bold text-slate-300">الحالة</label>
+          <select id="chapter-status-select" class="w-full rounded-2xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm font-semibold text-white outline-none focus:border-sky-500">
+            <option value="not_started">لم يبدأ</option>
+            <option value="in_progress">قيد التنفيذ</option>
+            <option value="completed">مكتمل</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="chapter-note-input" class="mb-1.5 block text-xs font-bold text-slate-300">ملاحظة (اختياري)</label>
+          <textarea id="chapter-note-input" rows="3" placeholder="مثال: محتاج حل أكتر على الدرس الأخير" class="w-full resize-none rounded-2xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <!-- Manual Time Adjustment -->
+        <div class="rounded-2xl border border-slate-800 bg-surface-950/60 p-3">
+          <p class="mb-2 text-xs font-bold text-slate-300">تعديل الوقت المتراكم يدوياً (اختياري)</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="chapter-hours-input" class="mb-1 block text-[11px] text-slate-400">الساعات</label>
+              <input id="chapter-hours-input" type="number" min="0" max="999" value="0" class="w-full rounded-xl border border-slate-700 bg-surface-900 px-3 py-2 text-center text-sm font-bold text-white outline-none focus:border-sky-500" />
+            </div>
+            <div>
+              <label for="chapter-minutes-input" class="mb-1 block text-[11px] text-slate-400">الدقائق</label>
+              <input id="chapter-minutes-input" type="number" min="0" max="59" value="0" class="w-full rounded-xl border border-slate-700 bg-surface-900 px-3 py-2 text-center text-sm font-bold text-white outline-none focus:border-sky-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" id="btn-submit-chapter" class="flex-1 rounded-2xl bg-sky-500 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-sky-400 active:scale-95">إضافة وحفظ</button>
+          <button type="button" id="btn-cancel-chapter-modal" class="rounded-2xl border border-slate-700 bg-surface-850 px-5 py-3.5 text-sm font-bold text-slate-300 transition hover:bg-surface-800 active:scale-95">إغلاق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE / RESET -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl border border-slate-700/80 bg-surface-900 p-5 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 id="confirm-title" class="text-base font-extrabold text-white">تأكيد الحذف</h3>
+      <p id="confirm-message" class="mt-2 text-sm text-slate-400">هل أنت متأكد؟</p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button id="btn-confirm-yes" class="rounded-2xl bg-rose-500 py-3 text-sm font-extrabold text-white transition hover:bg-rose-400 active:scale-95">نعم، متأكد</button>
+        <button id="btn-confirm-no" class="rounded-2xl border border-slate-700 bg-surface-850 py-3 text-sm font-bold text-slate-200 transition hover:bg-surface-800 active:scale-95">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS / BACKUP -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-700/80 bg-surface-900 p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-extrabold text-white">النسخ الاحتياطي والإعدادات</h3>
+        <button id="btn-close-settings" class="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-800 text-slate-300 hover:bg-surface-700">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div class="rounded-2xl border border-slate-800 bg-surface-950/70 p-4 space-y-3">
+          <h4 class="text-sm font-bold text-sky-400">تصدير نسخة احتياطية (JSON)</h4>
+          <p class="text-xs text-slate-400">احتفظ بنسخة من تقدمك وساعاتك عشان تنقلها لأي جهاز أو متصفح تاني.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-export-download" class="rounded-xl bg-sky-500 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-sky-400 active:scale-95">تحميل ملف JSON</button>
+            <button id="btn-export-copy" class="rounded-xl border border-slate-700 bg-surface-850 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-surface-800 active:scale-95">نسخ النص</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-surface-950/70 p-4 space-y-3">
+          <h4 class="text-sm font-bold text-emerald-400">استيراد نسخة احتياطية</h4>
+          <p class="text-xs text-slate-400">اختر ملف JSON محفوظ أو الصق النص بالأسفل:</p>
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-600 bg-surface-900 py-2.5 text-xs font-bold text-slate-300 transition hover:border-emerald-500 hover:text-emerald-400">
+            <span>اختيار ملف JSON</span>
+            <input id="input-import-file" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <textarea id="textarea-import-json" rows="3" placeholder="أو الصق نص النسخة الاحتياطية هنا..." class="w-full resize-none rounded-xl border border-slate-700 bg-surface-900 p-3 text-xs text-slate-200 placeholder-slate-500 outline-none focus:border-emerald-500" dir="ltr"></textarea>
+          <button id="btn-import-apply" class="w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400 active:scale-95">استيراد واستعادة البيانات</button>
+        </div>
+
+        <div class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4">
+          <h4 class="text-sm font-bold text-rose-400">إعادة ضبط البيانات الافتراضية</h4>
+          <p class="mt-1 text-xs text-slate-400">سيتم حذف تعديلاتك الحالية وإرجاع الأمثلة المبدئية.</p>
+          <button id="btn-reset-demo" class="mt-3 w-full rounded-xl border border-rose-500/40 bg-rose-500/10 py-2.5 text-xs font-bold text-rose-300 transition hover:bg-rose-500/20 active:scale-95">إعادة للبيانات الافتراضية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-16 opacity-0 transition-all duration-300">
+    <div id="toast-inner" class="rounded-2xl border border-slate-700 bg-surface-850 px-5 py-3 text-sm font-bold text-white shadow-2xl">
+      تم الحفظ
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'thanawiya_study_tracker_v2';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 98; // ~615.75
+      const AUTOSAVE_INTERVAL_SECONDS = 5;
+
+      // 5 Fixed Subjects Metadata
+      const SUBJECT_META = {
+        chemistry: {
+          name: 'كيمياء',
+          accentText: 'text-emerald-400',
+          accentBg: 'bg-emerald-500/15',
+          barColor: 'bg-emerald-400',
+          icon: `<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`
+        },
+        physics: {
+          name: 'فيزياء',
+          accentText: 'text-sky-400',
+          accentBg: 'bg-sky-500/15',
+          barColor: 'bg-sky-400',
+          icon: `<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+        },
+        arabic: {
+          name: 'عربي',
+          accentText: 'text-amber-400',
+          accentBg: 'bg-amber-500/15',
+          barColor: 'bg-amber-400',
+          icon: `<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`
+        },
+        math: {
+          name: 'رياضة',
+          accentText: 'text-violet-400',
+          accentBg: 'bg-violet-500/15',
+          barColor: 'bg-violet-400',
+          icon: `<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`
+        },
+        english: {
+          name: 'إنجليزي',
+          accentText: 'text-rose-400',
+          accentBg: 'bg-rose-500/15',
+          barColor: 'bg-rose-400',
+          icon: `<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>`
+        }
+      };
+
+      const SUBJECT_ORDER = ['chemistry', 'physics', 'arabic', 'math', 'english'];
+
+      // Light Default Starter Data (used ONLY when no saved data exists)
+      function getDefaultData() {
+        return {
+          subjects: {
+            chemistry: [
+              { id: 'c1', name: 'الباب الأول', progress: 100, status: 'completed', note: '', totalSeconds: 0 },
+              { id: 'c2', name: 'الباب الثاني', progress: 0, status: 'not_started', note: '', totalSeconds: 0 }
+            ],
+            physics: [
+              { id: 'p1', name: 'الفصل الأول', progress: 0, status: 'not_started', note: '', totalSeconds: 0 }
+            ],
+            arabic: [
+              { id: 'a1', name: 'النحو', progress: 0, status: 'not_started', note: '', totalSeconds: 0 }
+            ],
+            math: [
+              { id: 'm1', name: 'الجبر والهندسة الفراغية', progress: 0, status: 'not_started', note: '', totalSeconds: 0 }
+            ],
+            english: [
+              { id: 'e1', name: 'الوحدة الأولى', progress: 0, status: 'not_started', note: '', totalSeconds: 0 }
+            ]
+          }
+        };
+      }
+
+      // Sanitize chapter object to protect against corrupted/invalid values
+      function sanitizeChapter(item, fallbackIdx) {
+        if (!item || typeof item !== 'object') return null;
+        const name = String(item.name || `باب ${fallbackIdx + 1}`).trim() || `باب ${fallbackIdx + 1}`;
+        const progress = Math.max(0, Math.min(100, Math.round(Number(item.progress) || 0)));
+        const validStatuses = ['not_started', 'in_progress', 'completed'];
+        const status = validStatuses.includes(item.status)
+          ? item.status
+          : (progress === 100 ? 'completed' : progress === 0 ? 'not_started' : 'in_progress');
+        const note = typeof item.note === 'string' ? item.note : '';
+        const totalSeconds = Math.max(0, Math.floor(Number(item.totalSeconds) || 0));
+        const id = typeof item.id === 'string' && item.id.trim()
+          ? item.id
+          : 'ch_' + Date.now() + '_' + fallbackIdx + '_' + Math.floor(Math.random() * 1000);
+        return { id, name, progress, status, note, totalSeconds };
+      }
+
+      function sanitizeData(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object' || !rawObj.subjects || typeof rawObj.subjects !== 'object') {
+          return getDefaultData();
+        }
+        const clean = { subjects: {} };
+        SUBJECT_ORDER.forEach((key) => {
+          const arr = Array.isArray(rawObj.subjects[key]) ? rawObj.subjects[key] : [];
+          clean.subjects[key] = arr.map((item, idx) => sanitizeChapter(item, idx)).filter(Boolean);
+        });
+        return clean;
+      }
+
+      // Storage availability & status UI
+      let storageAvailable = true;
+
+      function setAutoSaveIndicator(state, customText) {
+        const badge = document.getElementById('autosave-badge');
+        const dot = document.getElementById('autosave-dot');
+        const text = document.getElementById('autosave-text');
+        const errBanner = document.getElementById('storage-error-banner');
+
+        if (state === 'error') {
+          badge.className = 'flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[10px] font-bold text-rose-300 transition-all';
+          dot.className = 'h-1.5 w-1.5 rounded-full bg-rose-400';
+          text.textContent = customText || 'تعذر الحفظ';
+          errBanner.classList.remove('hidden');
+        } else if (state === 'saving') {
+          badge.className = 'flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[10px] font-bold text-sky-300 transition-all';
+          dot.className = 'h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse';
+          text.textContent = customText || 'جاري الحفظ...';
+        } else {
+          badge.className = 'flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-400 transition-all';
+          dot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400';
+          text.textContent = customText || 'تم الحفظ تلقائياً';
+          errBanner.classList.add('hidden');
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const starter = getDefaultData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(starter));
+            return starter;
+          }
+          const parsed = JSON.parse(raw);
+          return sanitizeData(parsed);
+        } catch (err) {
+          console.error('localStorage load error:', err);
+          storageAvailable = false;
+          return getDefaultData();
+        }
+      }
+
+      let saveBadgeTimer = null;
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          storageAvailable = true;
+          setAutoSaveIndicator('saved', 'تم الحفظ تلقائياً');
+          clearTimeout(saveBadgeTimer);
+          saveBadgeTimer = setTimeout(() => {
+            if (storageAvailable) setAutoSaveIndicator('saved', 'تم الحفظ تلقائياً');
+          }, 1500);
+          return true;
+        } catch (err) {
+          console.error('localStorage save error:', err);
+          storageAvailable = false;
+          setAutoSaveIndicator('error', 'الحفظ متوقف');
+          showToast('المتصفح يمنع الحفظ التلقائي. استخدم التصدير JSON', true);
+          return false;
+        }
+      }
+
+      // App State
+      let data = loadData();
+      let currentView = 'home'; // 'home' | 'subject' | 'timer'
+      let activeSubjectKey = null;
+      let activeChapterId = null;
+
+      // Timer State
+      let timerMode = 'focus'; // 'focus' | 'break'
+      let focusDurationMinutes = 25;
+      let breakDurationMinutes = 5;
+      let timerDurationSeconds = 25 * 60;
+      let timerRemainingSeconds = 25 * 60;
+      let timerSessionAddedSeconds = 0; // total seconds already flushed/displayed for this session
+      let timerPendingSeconds = 0;      // unsaved focus seconds waiting to be flushed to chapter & localStorage
+      let timerInterval = null;
+      let isTimerRunning = false;
+
+      // Confirmation modal callback
+      let confirmCallback = null;
+
+      // Flush pending focus seconds into active chapter and save immediately
+      function flushPendingFocusTime(forceSave = true) {
+        if (timerPendingSeconds <= 0) return;
+        const chapter = getActiveChapter();
+        if (!chapter) {
+          timerPendingSeconds = 0;
+          return;
+        }
+        chapter.totalSeconds = Math.max(0, (Number(chapter.totalSeconds) || 0) + timerPendingSeconds);
+        timerPendingSeconds = 0;
+        if (forceSave) {
+          saveData();
+        }
+        if (currentView === 'timer') {
+          const totalEl = document.getElementById('timer-chapter-total');
+          if (totalEl) totalEl.textContent = formatHoursMinutes(chapter.totalSeconds);
+        }
+      }
+
+      // Formatting Helpers
+      function formatHoursMinutes(totalSeconds) {
+        const secs = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const totalMins = Math.floor(secs / 60);
+        const hours = Math.floor(totalMins / 60);
+        const mins = totalMins % 60;
+
+        if (hours === 0 && mins === 0) {
+          return secs > 0 ? `${secs} ثانية` : '0 دقيقة';
+        }
+        if (hours === 0) return `${mins} دقيقة`;
+        if (mins === 0) return `${hours} ساعة`;
+        return `${hours} ساعة و ${mins} د`;
+      }
+
+      function formatClock(totalSeconds) {
+        const secs = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function getStatusInfo(status) {
+        if (status === 'completed') {
+          return { label: 'مكتمل', cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' };
+        }
+        if (status === 'in_progress') {
+          return { label: 'قيد التنفيذ', cls: 'bg-amber-500/15 text-amber-400 border-amber-500/30' };
+        }
+        return { label: 'لم يبدأ', cls: 'bg-slate-700/40 text-slate-300 border-slate-600/40' };
+      }
+
+      function getSubjectStats(subjectKey) {
+        const items = data.subjects[subjectKey] || [];
+        if (items.length === 0) {
+          return { avgProgress: 0, totalSeconds: 0, count: 0, completed: 0 };
+        }
+        const sumProgress = items.reduce((acc, item) => acc + (Number(item.progress) || 0), 0);
+        const totalSeconds = items.reduce((acc, item) => acc + (Number(item.totalSeconds) || 0), 0);
+        const completed = items.filter((item) => item.status === 'completed' || Number(item.progress) === 100).length;
+        return {
+          avgProgress: Math.round(sumProgress / items.length),
+          totalSeconds,
+          count: items.length,
+          completed
+        };
+      }
+
+      // Toast Notification
+      let toastTimeout = null;
+      function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        const inner = document.getElementById('toast-inner');
+        inner.textContent = message;
+        inner.className = isError
+          ? 'rounded-2xl border border-rose-500/50 bg-surface-900 px-5 py-3 text-sm font-bold text-rose-300 shadow-2xl'
+          : 'rounded-2xl border border-emerald-500/40 bg-surface-900 px-5 py-3 text-sm font-bold text-emerald-300 shadow-2xl';
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      // Custom Confirmation Dialog
+      function openConfirm(title, message, onYes) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onYes;
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      // Navigation
+      function showView(viewName) {
+        currentView = viewName;
+        const viewHome = document.getElementById('view-home');
+        const viewSubject = document.getElementById('view-subject');
+        const viewTimer = document.getElementById('view-timer');
+        const btnBack = document.getElementById('btn-header-back');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+
+        viewHome.classList.add('hidden');
+        viewSubject.classList.add('hidden');
+        viewTimer.classList.add('hidden');
+
+        if (viewName === 'home') {
+          btnBack.classList.add('hidden');
+          btnBack.classList.remove('flex');
+          headerTitle.textContent = 'متابع مذاكرتي';
+          headerSubtitle.textContent = 'تالتة ثانوي - لوحة التقدم';
+          viewHome.classList.remove('hidden');
+          renderHome();
+        } else if (viewName === 'subject') {
+          const meta = SUBJECT_META[activeSubjectKey];
+          btnBack.classList.remove('hidden');
+          btnBack.classList.add('flex');
+          headerTitle.textContent = meta.name;
+          headerSubtitle.textContent = 'إدارة الأبواب والوحدات';
+          viewSubject.classList.remove('hidden');
+          renderSubject();
+        } else if (viewName === 'timer') {
+          const meta = SUBJECT_META[activeSubjectKey];
+          btnBack.classList.remove('hidden');
+          btnBack.classList.add('flex');
+          headerTitle.textContent = 'مؤقت المذاكرة';
+          headerSubtitle.textContent = meta.name;
+          viewTimer.classList.remove('hidden');
+          renderTimerView();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Render Home Screen
+      function renderHome() {
+        let totalSecs = 0;
+        let totalItems = 0;
+        let totalCompleted = 0;
+        let progressSum = 0;
+        let subjectsWithItems = 0;
+
+        const listEl = document.getElementById('subjects-list');
+        listEl.innerHTML = '';
+
+        SUBJECT_ORDER.forEach((key) => {
+          const meta = SUBJECT_META[key];
+          const stats = getSubjectStats(key);
+          totalSecs += stats.totalSeconds;
+          totalItems += stats.count;
+          totalCompleted += stats.completed;
+          if (stats.count > 0) {
+            progressSum += stats.avgProgress;
+            subjectsWithItems++;
+          }
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'w-full text-right rounded-3xl border border-slate-800 bg-surface-900 p-4 transition hover:border-slate-700 hover:bg-surface-850 active:scale-[0.99]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${meta.accentBg} ${meta.accentText}">
+                  ${meta.icon}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="truncate text-base font-extrabold text-white">${meta.name}</h3>
+                  <p class="text-xs text-slate-400">
+                    ${stats.count} ${stats.count === 1 ? 'باب / وحدة' : 'أبواب / وحدات'}
+                    <span class="mx-1 text-slate-600">|</span>
+                    ${formatHoursMinutes(stats.totalSeconds)}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-base font-extrabold ${meta.accentText}">${stats.avgProgress}%</span>
+                <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </div>
+            </div>
+            <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-800">
+              <div class="h-full rounded-full ${meta.barColor} transition-all duration-500" style="width: ${stats.avgProgress}%"></div>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            activeSubjectKey = key;
+            showView('subject');
+          });
+          listEl.appendChild(card);
+        });
+
+        const overallAvg = subjectsWithItems > 0 ? Math.round(progressSum / subjectsWithItems) : 0;
+        document.getElementById('global-total-time').textContent = formatHoursMinutes(totalSecs);
+        document.getElementById('global-avg-progress').textContent = `${overallAvg}%`;
+        document.getElementById('global-progress-bar').style.width = `${overallAvg}%`;
+        document.getElementById('global-total-items').textContent = String(totalItems);
+        document.getElementById('global-completed-items').textContent = String(totalCompleted);
+      }
+
+      // Render Subject Screen
+      function renderSubject() {
+        const meta = SUBJECT_META[activeSubjectKey];
+        const stats = getSubjectStats(activeSubjectKey);
+        const items = data.subjects[activeSubjectKey] || [];
+
+        document.getElementById('subject-avg-progress').textContent = `${stats.avgProgress}%`;
+        document.getElementById('subject-total-time').textContent = formatHoursMinutes(stats.totalSeconds);
+        const bar = document.getElementById('subject-progress-bar');
+        bar.style.width = `${stats.avgProgress}%`;
+        bar.className = `h-full rounded-full transition-all duration-500 ${meta.barColor}`;
+
+        const listEl = document.getElementById('chapters-list');
+        listEl.innerHTML = '';
+
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="rounded-3xl border border-dashed border-slate-700 bg-surface-900/50 p-8 text-center">
+              <p class="text-sm font-bold text-slate-300">لا توجد أبواب أو وحدات بعد</p>
+              <p class="mt-1 text-xs text-slate-500">اضغط على "إضافة باب / وحدة جديدة" لبدء تنظيم المادة</p>
+            </div>
+          `;
+          return;
+        }
+
+        items.forEach((chapter) => {
+          const st = getStatusInfo(chapter.status);
+          const card = document.createElement('div');
+          card.className = 'rounded-3xl border border-slate-800 bg-surface-900 p-4 space-y-3';
+
+          const noteHtml = chapter.note && chapter.note.trim()
+            ? `<div class="rounded-xl bg-surface-950/70 px-3 py-2 text-xs text-slate-300 border border-slate-800/80"><span class="font-bold text-slate-400">ملاحظة: </span>${escapeHtml(chapter.note)}</div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white leading-snug">${escapeHtml(chapter.name)}</h3>
+              <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${st.cls}">${st.label}</span>
+            </div>
+
+            <div>
+              <div class="mb-1 flex items-center justify-between text-xs">
+                <span class="text-slate-400">وقت المذاكرة: <strong class="text-slate-200">${formatHoursMinutes(chapter.totalSeconds)}</strong></span>
+                <span class="font-extrabold ${meta.accentText}">${Number(chapter.progress) || 0}%</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-surface-800">
+                <div class="h-full rounded-full ${meta.barColor} transition-all duration-300" style="width: ${Number(chapter.progress) || 0}%"></div>
+              </div>
+            </div>
+
+            ${noteHtml}
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button data-action="timer" class="col-span-1 flex items-center justify-center gap-1 rounded-xl bg-sky-500/15 border border-sky-500/30 py-2.5 text-xs font-extrabold text-sky-400 transition hover:bg-sky-500/25 active:scale-95">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>بدء مذاكرة</span>
+              </button>
+              <button data-action="edit" class="col-span-1 flex items-center justify-center gap-1 rounded-xl bg-surface-850 border border-slate-700 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-surface-800 active:scale-95">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <span>تعديل</span>
+              </button>
+              <button data-action="delete" class="col-span-1 flex items-center justify-center gap-1 rounded-xl bg-rose-500/10 border border-rose-500/25 py-2.5 text-xs font-bold text-rose-400 transition hover:bg-rose-500/20 active:scale-95">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>حذف</span>
+              </button>
+            </div>
+          `;
+
+          card.querySelector('[data-action="timer"]').addEventListener('click', () => {
+            activeChapterId = chapter.id;
+            stopTimer(true);
+            timerMode = 'focus';
+            timerDurationSeconds = focusDurationMinutes * 60;
+            timerRemainingSeconds = timerDurationSeconds;
+            timerSessionAddedSeconds = 0;
+            timerPendingSeconds = 0;
+            showView('timer');
+          });
+
+          card.querySelector('[data-action="edit"]').addEventListener('click', () => {
+            openChapterModal(chapter);
+          });
+
+          card.querySelector('[data-action="delete"]').addEventListener('click', () => {
+            openConfirm(
+              'حذف الخانة',
+              `هل أنت متأكد من حذف "${chapter.name}"؟ سيتم حذفها فوراً وبشكل دائم.`,
+              () => {
+                data.subjects[activeSubjectKey] = data.subjects[activeSubjectKey].filter((c) => c.id !== chapter.id);
+                saveData();
+                renderSubject();
+                showToast('تم الحذف والحفظ تلقائياً');
+              }
+            );
+          });
+
+          listEl.appendChild(card);
+        });
+      }
+
+      // Add/Edit Chapter Modal
+      function openChapterModal(chapter = null) {
+        const modal = document.getElementById('modal-chapter');
+        const title = document.getElementById('modal-chapter-title');
+        const hint = document.getElementById('modal-autosave-hint');
+        const submitBtn = document.getElementById('btn-submit-chapter');
+        const idInput = document.getElementById('chapter-edit-id');
+        const nameInput = document.getElementById('chapter-name-input');
+        const rangeInput = document.getElementById('chapter-progress-range');
+        const numInput = document.getElementById('chapter-progress-number');
+        const statusSelect = document.getElementById('chapter-status-select');
+        const noteInput = document.getElementById('chapter-note-input');
+        const hoursInput = document.getElementById('chapter-hours-input');
+        const minsInput = document.getElementById('chapter-minutes-input');
+
+        if (chapter) {
+          title.textContent = 'تعديل الباب / الوحدة';
+          hint.classList.remove('hidden');
+          submitBtn.textContent = 'تم';
+          idInput.value = chapter.id;
+          nameInput.value = chapter.name;
+          rangeInput.value = chapter.progress;
+          numInput.value = chapter.progress;
+          statusSelect.value = chapter.status;
+          noteInput.value = chapter.note || '';
+          const totalMins = Math.floor((Number(chapter.totalSeconds) || 0) / 60);
+          hoursInput.value = Math.floor(totalMins / 60);
+          minsInput.value = totalMins % 60;
+        } else {
+          title.textContent = 'إضافة باب / وحدة جديدة';
+          hint.classList.add('hidden');
+          submitBtn.textContent = 'إضافة وحفظ';
+          idInput.value = '';
+          nameInput.value = '';
+          rangeInput.value = 0;
+          numInput.value = 0;
+          statusSelect.value = 'not_started';
+          noteInput.value = '';
+          hoursInput.value = 0;
+          minsInput.value = 0;
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeChapterModal() {
+        const modal = document.getElementById('modal-chapter');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (currentView === 'subject') {
+          renderSubject();
+        }
+      }
+
+      // Auto-save live when editing an existing chapter inside the modal
+      function autoSaveEditingChapter() {
+        const editId = document.getElementById('chapter-edit-id').value;
+        if (!editId || !activeSubjectKey) return;
+        const list = data.subjects[activeSubjectKey] || [];
+        const existing = list.find((c) => c.id === editId);
+        if (!existing) return;
+
+        const name = document.getElementById('chapter-name-input').value.trim();
+        if (name) existing.name = name;
+        existing.progress = Math.max(0, Math.min(100, parseInt(document.getElementById('chapter-progress-number').value, 10) || 0));
+        existing.status = document.getElementById('chapter-status-select').value;
+        existing.note = document.getElementById('chapter-note-input').value;
+        const hours = Math.max(0, parseInt(document.getElementById('chapter-hours-input').value, 10) || 0);
+        const mins = Math.max(0, Math.min(59, parseInt(document.getElementById('chapter-minutes-input').value, 10) || 0));
+        existing.totalSeconds = (hours * 3600) + (mins * 60);
+
+        saveData();
+      }
+
+      function syncProgressControls(val) {
+        const clamped = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+        document.getElementById('chapter-progress-range').value = clamped;
+        document.getElementById('chapter-progress-number').value = clamped;
+        const statusSelect = document.getElementById('chapter-status-select');
+        if (clamped === 100) {
+          statusSelect.value = 'completed';
+        } else if (clamped === 0) {
+          statusSelect.value = 'not_started';
+        } else {
+          statusSelect.value = 'in_progress';
+        }
+        autoSaveEditingChapter();
+      }
+
+      // Timer Functions
+      function getActiveChapter() {
+        if (!activeSubjectKey || !activeChapterId) return null;
+        const list = data.subjects[activeSubjectKey] || [];
+        return list.find((c) => c.id === activeChapterId) || null;
+      }
+
+      function renderTimerPresets() {
+        const container = document.getElementById('timer-presets');
+        container.innerHTML = '';
+        const presets = timerMode === 'focus' ? [25, 45, 50, 60] : [5, 10, 15];
+        presets.forEach((mins) => {
+          const isActive = Math.round(timerDurationSeconds / 60) === mins;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition ' + (timerMode === 'focus' ? 'bg-sky-500 text-slate-950' : 'bg-emerald-500 text-slate-950')
+            : 'rounded-xl border border-slate-700 bg-surface-900 px-3.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-surface-800';
+          btn.textContent = `${mins} د`;
+          btn.addEventListener('click', () => {
+            if (isTimerRunning) stopTimer(true);
+            if (timerMode === 'focus') focusDurationMinutes = mins;
+            else breakDurationMinutes = mins;
+            timerDurationSeconds = mins * 60;
+            timerRemainingSeconds = timerDurationSeconds;
+            document.getElementById('timer-custom-minutes').value = mins;
+            renderTimerPresets();
+            updateTimerDisplay();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderTimerView() {
+        const meta = SUBJECT_META[activeSubjectKey];
+        const chapter = getActiveChapter();
+        if (!chapter) {
+          showView('subject');
+          return;
+        }
+        document.getElementById('timer-subject-badge').textContent = meta.name;
+        document.getElementById('timer-chapter-name').textContent = chapter.name;
+        document.getElementById('timer-chapter-total').textContent = formatHoursMinutes(chapter.totalSeconds);
+
+        const btnFocus = document.getElementById('btn-mode-focus');
+        const btnBreak = document.getElementById('btn-mode-break');
+        const modeLabel = document.getElementById('timer-mode-label');
+        const ring = document.getElementById('timer-ring-progress');
+
+        if (timerMode === 'focus') {
+          btnFocus.className = 'rounded-xl py-2.5 text-sm font-bold transition bg-sky-500 text-slate-950';
+          btnBreak.className = 'rounded-xl py-2.5 text-sm font-bold transition text-slate-400 hover:text-white';
+          modeLabel.textContent = 'جلسة مذاكرة';
+          modeLabel.className = 'text-xs font-semibold text-sky-400';
+          ring.setAttribute('stroke', '#38bdf8');
+        } else {
+          btnBreak.className = 'rounded-xl py-2.5 text-sm font-bold transition bg-emerald-500 text-slate-950';
+          btnFocus.className = 'rounded-xl py-2.5 text-sm font-bold transition text-slate-400 hover:text-white';
+          modeLabel.textContent = 'وقت راحة';
+          modeLabel.className = 'text-xs font-semibold text-emerald-400';
+          ring.setAttribute('stroke', '#34d399');
+        }
+
+        document.getElementById('timer-custom-minutes').value = Math.round(timerDurationSeconds / 60);
+        renderTimerPresets();
+        updateTimerDisplay();
+      }
+
+      function updateTimerDisplay() {
+        document.getElementById('timer-display').textContent = formatClock(timerRemainingSeconds);
+        const sm = Math.floor(timerSessionAddedSeconds / 60);
+        const ss = timerSessionAddedSeconds % 60;
+        document.getElementById('timer-elapsed-live').textContent = `المُضاف تلقائياً: ${sm}:${String(ss).padStart(2, '0')}`;
+
+        const ratio = timerDurationSeconds > 0 ? timerRemainingSeconds / timerDurationSeconds : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        document.getElementById('timer-ring-progress').style.strokeDashoffset = String(offset);
+
+        const startBtn = document.getElementById('btn-timer-start-pause');
+        startBtn.querySelector('span').textContent = isTimerRunning ? 'إيقاف مؤقت' : 'ابدأ';
+      }
+
+      function startTimer() {
+        if (isTimerRunning) return;
+        isTimerRunning = true;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          if (timerRemainingSeconds > 0) {
+            timerRemainingSeconds--;
+            if (timerMode === 'focus') {
+              timerSessionAddedSeconds++;
+              timerPendingSeconds++;
+              // Auto-save to localStorage every 5 seconds
+              if (timerPendingSeconds >= AUTOSAVE_INTERVAL_SECONDS) {
+                flushPendingFocusTime(true);
+              }
+            }
+            updateTimerDisplay();
+          } else {
+            stopTimer(true);
+            showToast(timerMode === 'focus' ? 'انتهت جلسة المذاكرة! تم حفظ وقتك تلقائياً' : 'انتهت الراحة! ارجع للمذاكرة');
+          }
+        }, 1000);
+      }
+
+      function stopTimer(flush = true) {
+        isTimerRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        if (flush) {
+          flushPendingFocusTime(true);
+        }
+        updateTimerDisplay();
+      }
+
+      // Utility to prevent XSS
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Settings / Backup Handlers
+      function openSettingsModal() {
+        const modal = document.getElementById('modal-settings');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSettingsModal() {
+        const modal = document.getElementById('modal-settings');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ النسخة الاحتياطية');
+        } catch (err) {
+          showToast('تعذر النسخ التلقائي', true);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Bind Event Listeners
+      function bindEvents() {
+        // Back button always flushes timer time automatically without warning about unsaved work
+        document.getElementById('btn-header-back').addEventListener('click', () => {
+          if (currentView === 'timer') {
+            stopTimer(true);
+            showView('subject');
+          } else if (currentView === 'subject') {
+            showView('home');
+          }
+        });
+
+        // Chapter Add/Edit Modal
+        document.getElementById('btn-add-chapter').addEventListener('click', () => openChapterModal(null));
+        document.getElementById('btn-close-chapter-modal').addEventListener('click', closeChapterModal);
+        document.getElementById('btn-cancel-chapter-modal').addEventListener('click', closeChapterModal);
+
+        // Live auto-save listeners for editing existing chapters
+        document.getElementById('chapter-progress-range').addEventListener('input', (e) => syncProgressControls(e.target.value));
+        document.getElementById('chapter-progress-number').addEventListener('input', (e) => syncProgressControls(e.target.value));
+        document.getElementById('chapter-name-input').addEventListener('input', autoSaveEditingChapter);
+        document.getElementById('chapter-status-select').addEventListener('change', autoSaveEditingChapter);
+        document.getElementById('chapter-note-input').addEventListener('input', autoSaveEditingChapter);
+        document.getElementById('chapter-hours-input').addEventListener('input', autoSaveEditingChapter);
+        document.getElementById('chapter-minutes-input').addEventListener('input', autoSaveEditingChapter);
+
+        document.getElementById('form-chapter').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('chapter-edit-id').value;
+          const name = document.getElementById('chapter-name-input').value.trim();
+          if (!name) return;
+
+          if (editId) {
+            autoSaveEditingChapter();
+            closeChapterModal();
+            showToast('تم الحفظ تلقائياً');
+            return;
+          }
+
+          const progress = Math.max(0, Math.min(100, parseInt(document.getElementById('chapter-progress-number').value, 10) || 0));
+          const status = document.getElementById('chapter-status-select').value;
+          const note = document.getElementById('chapter-note-input').value.trim();
+          const hours = Math.max(0, parseInt(document.getElementById('chapter-hours-input').value, 10) || 0);
+          const mins = Math.max(0, Math.min(59, parseInt(document.getElementById('chapter-minutes-input').value, 10) || 0));
+          const totalSeconds = (hours * 3600) + (mins * 60);
+
+          data.subjects[activeSubjectKey].push({
+            id: 'ch_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            name,
+            progress,
+            status,
+            note,
+            totalSeconds
+          });
+
+          saveData();
+          closeChapterModal();
+          showToast('تمت الإضافة والحفظ تلقائياً');
+        });
+
+        // Confirm modal buttons
+        document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+          const cb = confirmCallback;
+          closeConfirm();
+          if (typeof cb === 'function') cb();
+        });
+        document.getElementById('btn-confirm-no').addEventListener('click', closeConfirm);
+
+        // Timer controls
+        document.getElementById('btn-mode-focus').addEventListener('click', () => {
+          if (timerMode === 'focus') return;
+          stopTimer(true);
+          timerMode = 'focus';
+          timerDurationSeconds = focusDurationMinutes * 60;
+          timerRemainingSeconds = timerDurationSeconds;
+          renderTimerView();
+        });
+
+        document.getElementById('btn-mode-break').addEventListener('click', () => {
+          if (timerMode === 'break') return;
+          stopTimer(true);
+          timerMode = 'break';
+          timerDurationSeconds = breakDurationMinutes * 60;
+          timerRemainingSeconds = timerDurationSeconds;
+          renderTimerView();
+        });
+
+        document.getElementById('btn-apply-custom').addEventListener('click', () => {
+          const mins = Math.max(1, Math.min(240, parseInt(document.getElementById('timer-custom-minutes').value, 10) || 25));
+          stopTimer(true);
+          if (timerMode === 'focus') focusDurationMinutes = mins;
+          else breakDurationMinutes = mins;
+          timerDurationSeconds = mins * 60;
+          timerRemainingSeconds = timerDurationSeconds;
+          renderTimerPresets();
+          updateTimerDisplay();
+        });
+
+        document.getElementById('btn-timer-start-pause').addEventListener('click', () => {
+          if (isTimerRunning) stopTimer(true);
+          else startTimer();
+        });
+
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          stopTimer(true);
+          timerRemainingSeconds = timerDurationSeconds;
+          timerSessionAddedSeconds = 0;
+          updateTimerDisplay();
+          showToast('تم حفظ الوقت السابق وإعادة العداد');
+        });
+
+        // Settings / Backup modal
+        document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+        document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+
+        document.getElementById('btn-export-download').addEventListener('click', () => {
+          flushPendingFocusTime(true);
+          const jsonStr = JSON.stringify(data, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `study-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('تم تحميل ملف النسخة الاحتياطية');
+        });
+
+        document.getElementById('btn-export-copy').addEventListener('click', () => {
+          flushPendingFocusTime(true);
+          copyTextFallback(JSON.stringify(data));
+        });
+
+        document.getElementById('input-import-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById('textarea-import-json').value = String(reader.result || '');
+            showToast('تم قراءة الملف، اضغط استيراد');
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btn-import-apply').addEventListener('click', () => {
+          const raw = document.getElementById('textarea-import-json').value.trim();
+          if (!raw) {
+            showToast('الصق نص JSON أو اختر ملفاً أولاً', true);
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.subjects) throw new Error('invalid');
+            stopTimer(false);
+            data = sanitizeData(parsed);
+            saveData();
+            closeSettingsModal();
+            showView('home');
+            showToast('تم استيراد البيانات بنجاح');
+          } catch (err) {
+            showToast('صيغة JSON غير صحيحة', true);
+          }
+        });
+
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+          openConfirm(
+            'إعادة الضبط',
+            'سيتم استبدال بياناتك الحالية بالبيانات الافتراضية. هل أنت متأكد؟',
+            () => {
+              stopTimer(false);
+              data = getDefaultData();
+              saveData();
+              closeSettingsModal();
+              showView('home');
+              showToast('تمت إعادة البيانات الافتراضية');
+            }
+          );
+        });
+
+        // CRITICAL: Guarantee pending timer seconds are saved if user leaves/closes tab or switches app
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            flushPendingFocusTime(true);
+          }
+        });
+        window.addEventListener('pagehide', () => {
+          flushPendingFocusTime(true);
+        });
+        window.addEventListener('beforeunload', () => {
+          flushPendingFocusTime(true);
+        });
+      }
+
+      // Initialize App
+      window.addEventListener('load', () => {
+        if (!storageAvailable) {
+          setAutoSaveIndicator('error', 'الحفظ متوقف');
+        } else {
+          setAutoSaveIndicator('saved', 'تم الحفظ تلقائياً');
+        }
+        bindEvents();
+        showView('home');
+      });
+    })();
+  </script>
+</body>
+</html>
